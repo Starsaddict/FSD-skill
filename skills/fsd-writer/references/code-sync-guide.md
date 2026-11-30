@@ -48,6 +48,9 @@
 | `if (!role.includes('ADMIN')) hideSettings()` | “`useAuth().hasRole('ADMIN')` 控制齿轮组件渲染” | “右上角 **Settings** 图标仅对 **Administrator** 与 **Workspace Owner** 可见（详见 2.2.1）” |
 | `Zod.number().min(1).max(1440).default(10)` | “请求体 `interval_min` 经 Zod 校验范围 `[1, 1440]`” | “**Collection interval (minutes)**：数字输入框，必填，默认 `10`，允许范围 `1–1440` 分钟” |
 | `POST /api/v1/internal/triage/run` | 在 FSD 中罗列内部 REST API 路径与 JSON Schema | **不写内部 API**；改为描述业务触发条件（定时调度触发或点击某按钮触发）与可见结果 |
+| `approval_route` / `parse_low_confidence`（内部字段码与原因码） | 在表格中保留「语义槽位」列或原因码 | 只写界面字段名与原因文案，如“**审批路径**：为空时显示 `—` 并标注「上游未填写」” |
+| 多层缓存 + 校验守卫 + 模型兜底（内部处理链路） | “规则 → 缓存 → 模型 → 守卫”的处理流程描述 | 只写可见结果：“字段由系统自动识别；无法识别时显示 `—` 与原因，不影响其他字段” |
+| `XX-MCP` 连接器、iframe 嵌入 | 罗列连接器/协议名与嵌入实现 | 写业务数据源名称与读取范围（如“ITSM 工单：表单字段、当前节点”），嵌入只写宿主位置与高度/刷新行为 |
 | `POST /api/v1/.../dosm/work-order-events`（外部需配置的回调） | 贴出完整 Controller 代码与内部签名细节 | 仅在“外部集成与回调”节写出供外部配置的业务回调地址模式 + 6 项业务安全校验规则表 |
 
 ---
