@@ -12,7 +12,7 @@
 FSD-skill/
 ├── README.md
 ├── docs/
-│   └── fsd-guide.md                       # 唯一的 FSD 标准范本与编写指南（平台无关）
+│   └── fsd-guide.md                       # 人类可读的 FSD 标准范本与编写指南（组件模板全文见 component-templates.md）
 └── skills/
     ├── fsd-writer/                        # 核心主 Skill：起草 / 代码仓双向审校与生成 / 质检
     │   ├── SKILL.md
@@ -46,7 +46,7 @@ FSD-skill/
 
 ### 1. 唯一的 FSD 编写指南（[`docs/fsd-guide.md`](docs/fsd-guide.md)）
 - **User Journey 叙事流**：按用户进入并使用系统的真实路径展开，支持同一 Case 下多个 Feature 按统一结构重复展开。
-- **Just-in-Time 落位**：业务参与体（如 Digital Employees）放在所属业务总览开头；Access Control & User Roles 放在功能讲解之后的 `2.2 Configuration & Governance`；校验、状态机、异常与外部回调就地内嵌。
+- **Just-in-Time 落位**：业务参与体（如 AI Agents）放在所属业务总览开头；Access Control & User Roles 放在功能讲解之后的 `2.2 Configuration & Governance`；校验、状态机、异常与外部回调就地内嵌。
 - **纯功能边界（Anti-Scope）**：明确剔除内部 DB 表结构、代码扩展点/钩子、内部 API 契约、数据迁移、底层数仓模型与 QA Test Cases。
 - **11 类组件固定模板**：统一 **Metric Cards** 命名、表单三段式（原型图 → `Field | Description & Constraints | Example / Note` → 交互与校验）、分栏/多 Tab 工作区 4 步结构（操作随区走）、以及**报告固定章节规格表**等。
 

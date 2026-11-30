@@ -10,11 +10,11 @@
 
 ```markdown
 > [!NOTE] [VISUAL-PLACEHOLDER | ID: FIG-01 | TYPE: sketch | LANG: English]
-> - **目标视图**：Event Studio Settings → Alert Sources 配置表单
+> - **目标视图**：Integration Settings → Data Sources 配置表单
 > - **展示状态**：Running 状态；展示 Pulling（interval=10, Start point=Last 1 day）与 Processing 4 项及底部 Delete source 危险区
 > - **关键元素与示例值**：Pull 开关开启、Trial read 按钮可见；示例值需与正文表格完全一致
 > - **画幅与净化要求**：1440px 宽屏视角无横向截断；清除测试脏数据与卡顿动画；全英文界面无中文残留
-> - **回填图注**：`Figure: Event Studio Settings — Alert Sources Field Specifications`
+> - **回填图注**：`Figure: Integration Settings — Data Sources Field Specifications`
 ```
 
 ### 字段说明

@@ -1,6 +1,6 @@
 ---
 name: fsd-writer
-description: "通用、平台无关的功能规格说明书（FSD）写作、代码仓审校/生成与质检 Skill。支持三大模式：（1）Draft Mode——忠实将用户已有的产品思路按 User Journey 与组件级模板写成高质量 FSD，人工分步把控节奏，并在图位插入通用高亮块 Placeholder；（2）Code-Sync Mode——按“从前端到后端”思路结合研发代码仓逆向生成 FSD，或将代码仓与现有 FSD 双向比对并输出差异审校清单（规则/口径出入优先供研发审核是否按 FSD 修正业务，不盲目迁就代码改 FSD）；（3）QA Mode——对照 P0/P1/P2 分级质检清单对已有 FSD 做全面体检与纠偏。当用户要写 FSD、按 FSD 指南整理文档、根据代码仓库生成/核对/审校 FSD，或对现有 FSD 做评审质检时使用。"
+description: "写、改、审功能规格说明书（FSD / 功能规格 / 需求规格文档）时使用。三种模式：Draft——把用户已有的产品思路、笔记或会议纪要按 User Journey 与组件模板写成 FSD；Code-Sync——从代码仓逆向生成 FSD，或将代码与现有 FSD 双向比对出差异清单；QA——按 P0/P1/P2 清单对已有 FSD 做评审前质检。平台无关，默认输出 Markdown，关键节点停下等用户确认。"
 ---
 
 # fsd-writer

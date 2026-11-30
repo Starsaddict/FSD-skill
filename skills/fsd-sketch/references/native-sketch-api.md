@@ -4,6 +4,13 @@
 
 > **跨平台提示**：本参考文件适用于已安装 Sketch 的 macOS 环境。若当前执行环境无 Sketch（如远程 Linux 容器），可先完成状态采集清单与结构规范，或在用户明确同意下产出临时审查预览，但**不得将一次性 HTML/位图伪称为原生可编辑 `.sketch` 文件**。
 
+> **定位 `sketchtool`**：它随 Sketch.app 安装但**默认不在 `PATH` 中**，`which sketchtool` 为空不代表未安装。按以下顺序查找，找到后以绝对路径调用（或 `export SKETCHTOOL=...`），不要据此判定环境缺失：
+> 1. `/Applications/Sketch.app/Contents/MacOS/sketchtool`（新版）
+> 2. `/Applications/Sketch.app/Contents/Resources/sketchtool/bin/sketchtool`（旧版）
+> 3. 都不存在时：`mdfind "kMDItemCFBundleIdentifier == 'com.bohemiancoding.sketch3'"` 找到 Sketch.app 实际位置后拼接上述相对路径。
+>
+> 本文件及 `SKILL.md` 中的 `sketchtool` 均指该绝对路径。
+
 ---
 
 ## 1. `sketchtool run-script` 实测 API 要点
