@@ -67,6 +67,7 @@ description: "将浏览器真实界面状态转化为可编辑原生 Sketch（.s
 
 ## 出厂验收清单（交付前必查）
 
+0. **定位工具**：`sketchtool` 默认不在 `PATH`，先按 `references/native-sketch-api.md` 开头的路径清单找到绝对路径再调用。
 1. **文件与脚本校验**：`sketchtool run-script` 出错也可能返回退出码 `0`——必须同时校验目标 `.sketch` 文件落盘、错误日志为空、图层数量符合预期、ZIP 结构完整且无重复图层 ID。
 2. **导出与目视核验**：通过 `sketchtool export artboards FILE --output=DIR --formats=png --scales=1` 导出 PNG，零字体警告；放大目视核对密集表格、表单字段、单行截断是否仍保持单行、展开菜单是否与下移标题留足空隙、底部账号栏未被裁切。
 3. **浏览器环境复原**：若采集过程中切换过标签页、路由、菜单状态或视口覆写，交付前必须完整恢复初始状态并断开连接。
