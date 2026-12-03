@@ -9,7 +9,7 @@
 ```text
 文档元信息表（Business domain / Function ID / Organization / Date）
 # Approval roles and sign-off basis（含 Revision history）
-# Contents（目录总览 —— 必须与正文标题 100% 一致）
+# Contents（目录总览 —— 编号与标题文字须与正文 100% 一致；表排版见 fsd-guide.md Contents。正文标题是 `# 1 Background`，目录左列写成 `1. Background`，句点只在目录表里，不要改正文标题）
 
 # 1 Background
   ## 1.1 Business background

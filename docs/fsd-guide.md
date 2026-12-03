@@ -76,12 +76,40 @@
 
 #### Contents（目录）
 
-> **强制规则**：目录总览必须与正文各级标题 **100% 同步**，定稿前逐条核对。
+> **强制规则**：目录总览必须与正文各级标题 **100% 同步**，定稿前逐条核对。这里的「同步」指章节**编号**与**标题文字**一致（例如正文 `# 1 Background` 对应目录左列 `1. Background`）。正文标题保持 `# 1 Background` 这种写法（数字与标题之间只有空格，没有句点）；左列的句点只是目录表的格式，不要改正文标题去加句点，也不要因为两者看起来不同而把目录里的句点去掉。若输出或转存到飞书，正文标题的章节号改由飞书自动编号生成，标题文字里不要再手写编号，详见 `skills/fsd-writer/references/feishu-doc-adapter.md` 第 1 节。
+
+**目录表排版（强制）**：`Contents` 是一张两列总览表（`Section | Content`）。每个一级章节只占一行；右列各条下级标题写在同一单元格内。必须遵守：
+
+1. **左列一级标题**：写成「数字 + 英文句点 + 空格 + 标题」，例如 `2. Solution design`，不要写成 `2 Solution design`（缺句点）。用普通文本写出这一整串；不要用单元格内的有序列表自动编号，否则界面上句点容易丢失。
+2. **右列次级标题**（如 `2.1 Functionality`、`2.2 Configuration & Governance`，以及 `1.1` / `1.2` / `1.3`）：**加粗**，各占一段，顶格、不缩进。右列不要用项目符号或有序列表。
+3. **右列再次级标题**（如 `2.1.1 User Journey`、`2.1.2 Feature 1: …`）：每一项各占一段；段首用恰好两个全角空格（`　`，U+3000）向右缩进；不加粗。不要用项目符号或有序列表，以免和 `2.1.1` 这种编号冲突。
+4. 默认产出是 Markdown：标准表格单元格不能真正分段，因此右列各条在同一单元格内用 `<br>` 分隔。渲染结果和飞书里不得出现字面量 `<br/>` 文本。落到飞书时，必须把 `<br>` 分隔的每一项转成独立 `<p>`，映射见 `skills/fsd-writer/references/feishu-doc-adapter.md`。禁止把同一单元格里的多级条目用空格或全角空格横排挤在一行。禁止把每个下级标题拆成独立表行。
+
+Markdown 写法（每个一级章节只占一行，右列用 `<br>` 分隔；这是默认产出，请按此抄写，不要把右列拆成多行表）：
 
 | Section | Content |
 |---|---|
-| 1 Background | 1.1 Business background<br/>1.2 Dependencies<br/>1.3 Assumptions & Related Links（按需） |
-| 2 Solution design | **2.1 Functionality**<br/>　2.1.1 User Journey<br/>　2.1.2 Feature 1: `{核心功能名称}`<br/>　2.1.3 Feature 2: `{核心功能名称}`<br/>　…（同 Case 多功能按统一结构依次展开）<br/>**2.2 Configuration & Governance**<br/>　2.2.1 Access Control and User Roles<br/>　2.2.2 Settings Entry and Global Rules<br/>　2.2.3 `{配置项 A / B / C}`<br/>　2.2.4 Maintenance and Destructive Operations（按需） |
+| 1. Background | **1.1 Business background**<br>**1.2 Dependencies**<br>**1.3 Assumptions & Related Links**（按需） |
+| 2. Solution design | **2.1 Functionality**<br>　　2.1.1 User Journey<br>　　2.1.2 Feature 1: `{核心功能名称}`<br>　　2.1.3 Feature 2: `{核心功能名称}`<br>　　…（同 Case 多功能按统一结构依次展开）<br>**2.2 Configuration & Governance**<br>　　2.2.1 Access Control and User Roles<br>　　2.2.2 Settings Entry and Global Rules<br>　　2.2.3 `{配置项 A / B / C}`<br>　　2.2.4 Maintenance and Destructive Operations（按需） |
+
+渲染后（以及飞书中）应呈现为下面这样。这是可读示例，不是另一张要照抄的 Markdown 表：
+
+```text
+1. Background          **1.1 Business background**
+                       **1.2 Dependencies**
+                       **1.3 Assumptions & Related Links**（按需）
+
+2. Solution design     **2.1 Functionality**
+                       　　2.1.1 User Journey
+                       　　2.1.2 Feature 1: {核心功能名称}
+                       　　2.1.3 Feature 2: {核心功能名称}
+                       　　…（同 Case 多功能按统一结构依次展开）
+                       **2.2 Configuration & Governance**
+                       　　2.2.1 Access Control and User Roles
+                       　　2.2.2 Settings Entry and Global Rules
+                       　　2.2.3 {配置项 A / B / C}
+                       　　2.2.4 Maintenance and Destructive Operations（按需）
+```
 
 ---
 
