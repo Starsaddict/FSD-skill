@@ -101,7 +101,9 @@ FSD-skill/
 npx skills add Starsaddict/FSD-skill
 ```
 
-或直接将 `skills/fsd-writer/`、`skills/fsd-diagram/`、`skills/fsd-sketch/`、`skills/fsd-feishu/` 复制到对应工具的 skills 目录中。
+> 注意：`npx skills add` 只安装 `skills/` 下的目录，不会复制仓库顶层的 `docs/fsd-guide.md`。使用 `npx` 时请另行获取 `docs/fsd-guide.md` 一并放置，或改用下方保留仓库目录结构的完整手动安装方式。
+
+或手动安装：4 个 Skill 之间有跨 Skill 相对链接，并共享 `docs/fsd-guide.md`，请将 `skills/fsd-writer/`、`skills/fsd-diagram/`、`skills/fsd-sketch/`、`skills/fsd-feishu/` 与 `docs/fsd-guide.md` 一起复制，并保持仓库原有的相对目录结构；不要只单独复制某一个 Skill 目录。
 
 ### 各场景典型调用示例
 - **场景 1 — 起草 FSD（Draft Mode）**：
