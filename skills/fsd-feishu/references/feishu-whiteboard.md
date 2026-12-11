@@ -6,7 +6,7 @@
 
 ## 1. 本地 SVG 渲染与自动检查
 
-生成符合 `style-tokens.md` 的 SVG 后，使用 `@larksuite/whiteboard-cli` 渲染本地预览并跑几何自检：
+生成符合 [`../../fsd-diagram/references/style-tokens.md`](../../fsd-diagram/references/style-tokens.md) 的 SVG 后，使用 `@larksuite/whiteboard-cli` 渲染本地预览并跑几何自检：
 
 ```bash
 npx -y @larksuite/whiteboard-cli@^0.2.13 -i diagram.svg -f svg -o diagram.png
@@ -38,7 +38,7 @@ npx -y @larksuite/whiteboard-cli@^0.2.13 -i diagram.svg -f svg --check
    ```bash
    lark-cli api GET /open-apis/board/v1/whiteboards/<token>/nodes --as user > backup_raw.json
    ```
-2. **计算替代节点几何**：在节点列表按 `type`、`style.fill_color`、`width`/`height`、`x`/`y` 筛出目标节点；合并碎片文本框时遵循 `references/board-roundtrip.md` 第 3 节。
+2. **计算替代节点几何**：在节点列表按 `type`、`style.fill_color`、`width`/`height`、`x`/`y` 筛出目标节点；合并碎片文本框时遵循 `references/board-roundtrip.md` 的「Native text consolidation」节。
 3. **确认全链路权限后先加后删**：
    - 新增前确认 `POST` 与 `DELETE` 均已获授权，避免“加上去了删不掉”留下重影。
    - 新增节点（**不要带 `parent_id`、`z_index`**；连线节点带 `x`/`y`/`width`/`height`、`connector.start/end.position`、`shape: "straight"`、`specified_coordinate: true`）：
