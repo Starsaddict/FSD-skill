@@ -29,15 +29,13 @@ description: "写、改、审功能规格说明书（FSD / 功能规格 / 需求
 | 触发场景 | 必读 Reference |
 |---|---|
 | 整理目录骨架、确认单 Case 多 Feature 展开方式、判断章节落位（Just-in-Time）或剔除工程冗余项 | [`references/structure-and-journey.md`](references/structure-and-journey.md) |
-| 生成或修订 `Contents` 目录表（左列 `2. Solution design` 带句点、右列次级加粗、再次级换行并缩进） | [`../../docs/fsd-guide.md`](../../docs/fsd-guide.md) 的 Contents 节；若输出到飞书，同时读 [`references/feishu-doc-adapter.md`](references/feishu-doc-adapter.md) |
 | 起草具体页面或功能模块（入口、Metric Cards、列表、表单、分栏工作区、图表、固定章节报告、流程状态机、外部集成、权限、维护操作） | [`references/component-templates.md`](references/component-templates.md) |
 | 在正文中插入截图/Sketch/流程图占位符，或准备将占位符交由人工/子 Skill 补图与回填 | [`references/placeholder-protocol.md`](references/placeholder-protocol.md) |
 | **Mode 2（Code-Sync）**：按“从前端到后端”思路结合研发代码仓生成 FSD 初稿，或对现有 FSD 与代码仓做双向差异审校 | [`references/code-sync-guide.md`](references/code-sync-guide.md) |
 | **Mode 3（QA）**：对已有 FSD 做全面质检，或在起草/精修完成后执行出厂自检 | [`references/qa-checklist.md`](references/qa-checklist.md) |
-| 用户明确要求输出或同步到**飞书云文档**，或在飞书里直接写/改 FSD（正文标题必须用自动编号、禁止手写章节号；另有目录表排版、Open Check 评论、高亮块与修订残留处理） | [`references/feishu-doc-adapter.md`](references/feishu-doc-adapter.md) |
 | 用户主动要求评估 Skill 缺陷或起草脱敏改进反馈（日常使用完全静默，不主动打扰） | [`references/skill-feedback.md`](references/skill-feedback.md) |
 
-> 完整的人类可读标准范本与指南位于仓库根目录的 [`../../docs/fsd-guide.md`](../../docs/fsd-guide.md)。
+> 完整的人类可读标准范本（含 `Contents` 目录表与 `2.1.1 User Journey` 模板）位于 [`../../docs/fsd-guide.md`](../../docs/fsd-guide.md)；如需将写好的 FSD 导入飞书统一格式或上传图资产，交由配套的 [`../fsd-feishu/SKILL.md`](../fsd-feishu/SKILL.md) 处理。
 
 ---
 
@@ -66,7 +64,7 @@ description: "写、改、审功能规格说明书（FSD / 功能规格 / 需求
      - 每个页面/Tab 先写 **Purpose（做什么用）**，再放图位，再写结构化表格与交互规则。
      - 统计卡片统一称为 **Metric Cards**；表单统一遵循“顶部状态与原型图 → `Field | Description & Constraints | Example / Note（可选）` → 表单交互与校验”三段式；分栏/多 Tab 工作区遵循 4 步结构且操作随区走；报告类功能必须给出固定章节规格表。
      - 需要视觉图的位置统一插入标准高亮块 Placeholder，不中断正文写作。
-   - **交审前轻量 P0 自检（自动执行，不改正文）**：每完成一个模块或阶段，先按 `references/qa-checklist.md` 的 **P0 项与 P1-9**快速自查本次产出（状态/结论枚举、单一口径来源、材料冲突是否已摆出、引用是否失效等），把命中项以简短清单附在产出末尾；完整 P1/P2 质检仍由用户主动触发 Mode 3。
+   - **交审前轻量 P0 自检（自动执行，不改正文）**：每完成一个模块或阶段，先按 `references/qa-checklist.md` 的 **P0 项**快速自查本次产出（起草或修订 `2.1.1 User Journey` 时一并核对 **P1-9**），把命中项以简短清单附在产出末尾；完整 P1/P2 质检仍由用户主动触发 Mode 3。
    - 每完成一个模块或阶段，交给用户审阅，根据反馈微调后再继续下一部分。
 3. **Step 3 — 视觉补图与出厂自检（人工触发）**
    - 正文质量获用户认可后，汇总全篇 `VISUAL-PLACEHOLDER` 清单，由用户决定逐张补图或交由专用视觉 Skill 处理。

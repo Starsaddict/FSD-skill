@@ -68,7 +68,7 @@
 | 目标平台 | Placeholder 承载方式 | 补图后的替换方式 |
 |---|---|---|
 | **Markdown / GitHub** | `> [!NOTE] [VISUAL-PLACEHOLDER ...]` | 替换为 `![Figure: ...](path/to/img.png)` 或嵌入 Mermaid/SVG |
-| **飞书云文档（Feishu Docx）** | 高亮块 `<callout emoji="🖼️">...</callout>` | 替换为上传的图片块（`sketch`/`entry-screenshot`）或嵌入式画板（`diagram`） |
+| **飞书云文档（Feishu Docx）** | 高亮块 `<callout emoji="🖼️">...</callout>` | 通过 `fsd-feishu` 替换为高清 PNG 图片块（默认推荐：本地 SVG 渲 PNG / Sketch 导出图），或可选替换为飞书原生画板 |
 | **Notion / Confluence** | Callout Block / Info Panel | 替换为 Image Block 或 Diagram Embed |
 | **Word / Google Docs** | 浅灰底色边框文本框 | 替换为内联图片并保留标准图注 |
 

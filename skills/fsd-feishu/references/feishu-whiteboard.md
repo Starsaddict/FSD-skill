@@ -6,7 +6,7 @@
 
 ## 1. 本地 SVG 渲染与自动检查
 
-生成符合 `style-tokens.md` 的 SVG 后，使用 `@larksuite/whiteboard-cli` 渲染本地预览并跑几何自检：
+生成符合 [`../../fsd-diagram/references/style-tokens.md`](../../fsd-diagram/references/style-tokens.md) 的 SVG 后，使用 `@larksuite/whiteboard-cli` 渲染本地预览并跑几何自检：
 
 ```bash
 npx -y @larksuite/whiteboard-cli@^0.2.13 -i diagram.svg -f svg -o diagram.png
