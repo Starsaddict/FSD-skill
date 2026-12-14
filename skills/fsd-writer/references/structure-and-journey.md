@@ -9,7 +9,7 @@
 ```text
 文档元信息表（Business domain / Function ID / Organization / Date）
 # Approval roles and sign-off basis（含 Revision history）
-# Contents（目录总览 —— 必须与正文标题 100% 一致）
+# Contents（目录总览 —— 与正文编号和标题 100% 同步；表排版见 docs/fsd-guide.md Contents 节）
 
 # 1 Background
   ## 1.1 Business background
@@ -21,7 +21,7 @@
 
 # 2 Solution design
   ## 2.1 Functionality
-    ### 2.1.1 User Journey（端到端旅程图 + 唯一阶段拆解表）
+    ### 2.1.1 User Journey（一句话导语 + 端到端旅程图 + 唯一权威阶段拆解表）
     ### 2.1.2 Feature 1: <核心功能名>
       - （按需）业务总览与参与体（如 AI Agents）
       - Entry Path（面包屑 + 入口标注图 + 默认落脚页）
@@ -38,6 +38,10 @@
 
 > **专项视图 / 大屏看板的归位原则**：
 > 运营分析、数据大屏（如 LCAP Dashboard）等面向业务用户的功能界面，在概念上**一律属于 `2.1 Functionality`** 下的独立 Feature 节。仅当某一独立交付面因项目合同或签收边界需要单独平级呈现时，才可作为特例在 `2 Solution design` 下单列同级章节。
+
+**`2.1.1 User Journey` 写法要点**（完整五列模板与分支句式见 `docs/fsd-guide.md` §2.1.1）：
+- 保持「导语 + 旅程图 + 五列阶段拆解表」结构，阶段名易懂且图、表 100% 同名同步；
+- 发生分支时，上一环节「出口与下一环节流转」写全所有去向，后续各行「入口」只写进入本环节的条件，不新增表列或把多分支混塞一行。
 
 ---
 

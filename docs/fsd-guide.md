@@ -76,12 +76,40 @@
 
 #### Contents（目录）
 
-> **强制规则**：目录总览必须与正文各级标题 **100% 同步**，定稿前逐条核对。
+> **强制规则**：目录总览必须与正文各级标题 **100% 同步**，定稿前逐条核对。这里的「同步」指章节**编号**与**标题文字**一致（例如正文 `# 1 Background` 对应目录左列 `1. Background`）。正文标题保持 `# 1 Background` 这种写法（数字与标题之间只有空格，没有句点）；左列的句点只是目录表的格式，不要改正文标题去加句点，也不要因为两者看起来不同而把目录里的句点去掉。若输出或转存到飞书，正文自动编号与目录 XML 映射详见 `skills/fsd-feishu/references/feishu-doc-formatting.md`。
+
+**目录表排版（强制）**：`Contents` 是一张两列总览表（`Section | Content`）。每个一级章节只占一行；右列各条下级标题写在同一单元格内。必须遵守：
+
+1. **左列一级标题**：写成「数字 + 英文句点 + 空格 + 标题」，例如 `2. Solution design`，不要写成 `2 Solution design`（缺句点）。用普通文本写出这一整串；不要用单元格内的有序列表自动编号，否则界面上句点容易丢失。
+2. **右列次级标题**（如 `2.1 Functionality`、`2.2 Configuration & Governance`，以及 `1.1` / `1.2` / `1.3`）：**加粗**，各占一段，顶格、不缩进。右列不要用项目符号或有序列表。
+3. **右列再次级标题**（如 `2.1.1 User Journey`、`2.1.2 Feature 1: …`）：每一项各占一段；段首用恰好两个全角空格（`　`，U+3000）向右缩进；不加粗。不要用项目符号或有序列表，以免和 `2.1.1` 这种编号冲突。
+4. 默认产出是 Markdown：标准表格单元格不能真正分段，因此右列各条在同一单元格内用 `<br>` 分隔。渲染结果和飞书里不得出现字面量 `<br/>` 文本。落到飞书时，由 `fsd-feishu` 将 `<br>` 分隔的每一项转为独立 `<p>`（详见 `skills/fsd-feishu/references/feishu-doc-formatting.md`）。禁止把同一单元格里的多级条目用空格或全角空格横排挤在一行，也禁止把每个下级标题拆成独立表行。
+
+Markdown 写法（每个一级章节只占一行，右列用 `<br>` 分隔；这是默认产出，请按此抄写，不要把右列拆成多行表）：
 
 | Section | Content |
 |---|---|
-| 1 Background | 1.1 Business background<br/>1.2 Dependencies<br/>1.3 Assumptions & Related Links（按需） |
-| 2 Solution design | **2.1 Functionality**<br/>　2.1.1 User Journey<br/>　2.1.2 Feature 1: `{核心功能名称}`<br/>　2.1.3 Feature 2: `{核心功能名称}`<br/>　…（同 Case 多功能按统一结构依次展开）<br/>**2.2 Configuration & Governance**<br/>　2.2.1 Access Control and User Roles<br/>　2.2.2 Settings Entry and Global Rules<br/>　2.2.3 `{配置项 A / B / C}`<br/>　2.2.4 Maintenance and Destructive Operations（按需） |
+| 1. Background | **1.1 Business background**<br>**1.2 Dependencies**<br>**1.3 Assumptions & Related Links**（按需） |
+| 2. Solution design | **2.1 Functionality**<br>　　2.1.1 User Journey<br>　　2.1.2 Feature 1: `{核心功能名称}`<br>　　2.1.3 Feature 2: `{核心功能名称}`<br>　　…（同 Case 多功能按统一结构依次展开）<br>**2.2 Configuration & Governance**<br>　　2.2.1 Access Control and User Roles<br>　　2.2.2 Settings Entry and Global Rules<br>　　2.2.3 `{配置项 A / B / C}`<br>　　2.2.4 Maintenance and Destructive Operations（按需） |
+
+渲染后（以及飞书中）应呈现为下面这样。这是可读示例，不是另一张要照抄的 Markdown 表：
+
+```text
+1. Background          **1.1 Business background**
+                       **1.2 Dependencies**
+                       **1.3 Assumptions & Related Links**（按需）
+
+2. Solution design     **2.1 Functionality**
+                       　　2.1.1 User Journey
+                       　　2.1.2 Feature 1: {核心功能名称}
+                       　　2.1.3 Feature 2: {核心功能名称}
+                       　　…（同 Case 多功能按统一结构依次展开）
+                       **2.2 Configuration & Governance**
+                       　　2.2.1 Access Control and User Roles
+                       　　2.2.2 Settings Entry and Global Rules
+                       　　2.2.3 {配置项 A / B / C}
+                       　　2.2.4 Maintenance and Destructive Operations（按需）
+```
 
 ---
 
@@ -128,11 +156,19 @@
 1. **一句话导语**：概括该端到端旅程连接了哪些核心环节。
 2. **端到端 User Journey 图**：插入泳道流程图（或 Placeholder），按编号阶段（`01 / 02 / 03 ...`）展示各参与角色/系统之间的交互流转。
 3. **Journey Breakdown（唯一权威阶段拆解表）**：
+   - 保持「一句话导语 + 端到端旅程图 + 唯一权威阶段拆解表」结构；表中阶段名称必须与旅程图**完全一致**，旅程图更新时必须同步更新本表。
+   - 阶段名称须一眼看懂，**不必压成四个字**。
+   - 每个阶段必须答清五件事：本环节做什么/目标是什么、谁在做及涉及哪些系统、入口（从哪来 / 怎么触发）、这一步实际发生了什么、出口与如何流转到下一环节。默认采用以下五列：
 
-| Stage | Primary Role | User Goal | Key Journey Activities & System Support |
-|---|---|---|---|
-| 1. `{阶段名称}` | `{主要角色}` | `{用户在该阶段的目标}` | `{关键动作与系统支撑要点，可引用对应章节}` |
-| 2. `{阶段名称}` | `{主要角色}` | `{用户在该阶段的目标}` | `{关键动作与系统支撑要点}` |
+| 环节与目标 | 谁在做 / 涉及系统 | 入口（从哪来 / 怎么触发） | 这一步实际发生了什么 | 出口与下一环节流转 |
+|---|---|---|---|---|
+| 1. `{一眼看懂的阶段名称}`：`{本环节目标}` | `{参与角色 / 涉及系统}` | `{前置来源 / 触发条件}` | `{关键动作、判定与系统支撑要点，可引用对应章节}` | `{产出结果与下一环节流转}` |
+| 2. `{一眼看懂的阶段名称}`：`{本环节目标}` | `{参与角色 / 涉及系统}` | `{承接上一环节出口 / 触发条件}` | `{关键动作、判定与系统支撑要点}` | `{产出结果、闭环条件或下一环节流转}` |
+
+**分支流转写法（强制）**：当某个环节分叉进入两个及以上后续环节时，在旅程图上直观呈现分叉，在表中用条件文字与图对齐；**不得**发明特殊的“if 线”格式（不新增表列、不新增排版样式、不定义特殊连线类型）：
+
+- **上一环节的「出口与下一环节流转」**：必须写清全部去向，采用如下句式：`若 {a} → 进入{环节 A}；若 {b} → 进入{环节 B}`。
+- **后续各行的「入口」**：只写进入**本环节**的那条条件（例如环节 A 所在行的入口写 `上一环节出口后，若 {a}，则进入本环节`，`{b}` 路径写在环节 B 所在行的入口）；**严禁**把分叉的多条分支塞进同一行的「入口」，也不得在本行「入口」复述另一条分支。
 
 ##### 2.1.2 Feature N: `{功能名称}`（单 Case 多功能重复展开模板）
 

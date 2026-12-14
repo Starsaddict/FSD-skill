@@ -55,7 +55,8 @@
 - 用途：User Journey 总览、数据处理管线与异常重试分支、对象生命周期状态机、多时间窗口边界。
 - 规格要点：
   - 在 Placeholder 中列出**必须包含的泳道/角色、编号阶段、主路径节点与关键异常/终止分支**。
-  - 注明主流程（实线）与异步回调/重试（虚线）的区分，避免图与正文规则脱节。
+  - 区分事件流与数据流，避免图与正文规则脱节：事件流的主因果路径（实线）与异步回调 / 重试等次要路径（虚线）；数据流写明读写的数据源与数据对象名（出图为绿点线 + 数据名、数据源为圆柱形，不用虚线）。
+  - 只为有因果（触发 / 导致 / 必要前置）的步骤指定连线；仅时间先后、无必然因果的步骤不要求连箭头。
   - 补图执行时，可直接交由同仓库配套的 `fsd-diagram` Skill 按 4+1 语义配色与 5 类图表原型规范出图。
 
 ---
@@ -67,7 +68,7 @@
 | 目标平台 | Placeholder 承载方式 | 补图后的替换方式 |
 |---|---|---|
 | **Markdown / GitHub** | `> [!NOTE] [VISUAL-PLACEHOLDER ...]` | 替换为 `![Figure: ...](path/to/img.png)` 或嵌入 Mermaid/SVG |
-| **飞书云文档（Feishu Docx）** | 高亮块 `<callout emoji="🖼️">...</callout>` | 替换为上传的图片块（`sketch`/`entry-screenshot`）或嵌入式画板（`diagram`） |
+| **飞书云文档（Feishu Docx）** | 交由 `fsd-feishu` 映射 | 交由 `fsd-feishu` 上传并插入图片 |
 | **Notion / Confluence** | Callout Block / Info Panel | 替换为 Image Block 或 Diagram Embed |
 | **Word / Google Docs** | 浅灰底色边框文本框 | 替换为内联图片并保留标准图注 |
 

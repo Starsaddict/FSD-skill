@@ -18,14 +18,16 @@
 ```markdown
 ### Entry Path
 
-**Navigation Path:** `{Platform} → {App Switcher (App Name)} → {Left Navigation: Module} → {Top Tab}`
+`{Platform} → {App Switcher (App Name)} → {Left Navigation: Module} → {Top Tab}`
 
 > [VISUAL-PLACEHOLDER | ID: FIG-XX | TYPE: entry-screenshot | ...]
 
 Opening `{Feature Name}` lands on the **`{Default Tab}`** tab by default, alongside **`{Tab B}`** and **`{Tab C}`** in the top bar. `{Conditional Entry, e.g., Settings icon in upper-right}` is visible only to `{Allowed Roles}` (see Section 2.2.1).
 ```
 
-**反例（避免）**：只贴一张未标注红框的整屏大图，不写面包屑路径，也不说明默认打开哪个页签。
+**强制要求（写作指令，勿抄入正文）**：`### Entry Path` 为章节标题，可保留；其下**必须**保留实际面包屑路径（如 `Platform → App → Module → Tab`）、入口标注图与默认落脚页/角色可见性说明，但**严禁**把面向写手的提示性标签作为正文可见文本写入正式 FSD（包括但不限于「面包屑：」、`Navigation Path:` 或其他同类入口字段标签前缀），正文只保留实际页面路径本身。
+
+**反例（避免）**：只贴一张未标注红框的整屏大图，不写面包屑路径，也不说明默认打开哪个页签；或在正文路径前保留「面包屑：」/`Navigation Path:` 等提示性标签。
 
 ---
 
