@@ -26,7 +26,7 @@
   | `## 1.1 Business background` | `<h2 seq="auto">Business background</h2>` | 标题文字留 `1.1`，或误写成 `<h3 seq="auto">` |
   | `### 2.1.1 User Journey` | `<h3 seq="auto">User Journey</h3>` | 标题文字留 `2.1.1`，或误写成 `<h4 seq="auto">` |
 
-- **标题层级对齐**：文档名称放 `<title>`（不加 `seq`）；`#` → `h1`、`##` → `h2`、`###` → `h3`，连续不跳级。
+- **标题层级对齐**：文档名称放 `<title>`（不加 `seq`，标题格式遵循 `docs/fsd-guide.md`「FSD 标题格式」：`FSD: {编号}: {Function-name} (Draft)`）；`#` → `h1`、`##` → `h2`、`###` → `h3`，连续不跳级。
 - **不加自动编号的标题**：Markdown 源里本身无章节号的小标题（如 `Business scenario`、`Functional goals`）以及不进编号体系的标题（如「附：待确认事项」），只设标题级别，**不加 `seq="auto"`**，也不手写编号。
 - **例外**：`Contents` 目录表是普通表格，单元格内仍手写编号（如左列 `1. Background`），不套用自动编号标题。
 - **正文交叉引用**：正文中的「见 2.1.4」在飞书中优先改为**标题锚点链接**，确保章节调整后仍可跳转；引用有效性仍以 `fsd-writer` QA 为准。
