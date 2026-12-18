@@ -7,6 +7,7 @@
 ## 1. 标准 FSD 顶层结构
 
 ```text
+文档标题：FSD: {编号}: {Function-name} (Draft)
 文档元信息表（Business domain / Function ID / Organization / Date）
 # Approval roles and sign-off basis（含 Revision history）
 # Contents（目录总览 —— 与正文编号和标题 100% 同步；表排版见 docs/fsd-guide.md Contents 节）
